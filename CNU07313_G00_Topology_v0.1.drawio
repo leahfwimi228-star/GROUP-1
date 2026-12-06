@@ -1,0 +1,219 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="A1 Logical" id="logical">
+    <mxGraphModel dx="2822" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="logical-3" parent="1" style="html=1;whiteSpace=wrap;text;fontSize=18;align=center;" value="&lt;b&gt;Logical Topology - Mlima College&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="400" x="300" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-4" parent="1" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#FDECEA;strokeColor=#C00000;verticalAlign=top;align=left;spacingLeft=8;fontColor=#C00000;" value="&lt;b&gt;OUTSIDE zone (untrusted)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="250" width="960" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-5" parent="1" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#EAF5EA;strokeColor=#2E7D32;verticalAlign=top;align=left;spacingLeft=8;fontColor=#2E7D32;" value="&lt;b&gt;INSIDE zone (trusted) - no DMZ used&lt;/b&gt;" vertex="1">
+          <mxGeometry height="640" width="960" x="270" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-6" parent="1" style="html=1;whiteSpace=wrap;ellipse;fillColor=#EEEEEE;fontSize=11;" value="ISP (Cloud)&lt;br&gt;203.0.113.1/30" vertex="1">
+          <mxGeometry height="50" width="240" x="380" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-7" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FDE9D9;strokeColor=#000000;" value="&lt;b&gt;EDGE-RTR1 (Cisco 2901)&lt;/b&gt;&lt;br&gt;Gi0/0 203.0.113.2/30 [NAT outside]&lt;br&gt;Gi0/1 172.16.0.1/30 [NAT inside]&lt;br&gt;PAT + default route via 203.0.113.1" vertex="1">
+          <mxGeometry height="95" width="380" x="310" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-8" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFE0B2;strokeColor=#000000;" value="&lt;b&gt;NAT boundary&lt;/b&gt;&lt;br&gt;(on EDGE-RTR1)" vertex="1">
+          <mxGeometry height="60" width="200" x="740" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-9" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F8CBAD;strokeColor=#000000;" value="&lt;b&gt;FW1 (Cisco ASA 5505)&lt;/b&gt;&lt;br&gt;OUTSIDE 172.16.0.2/30 | INSIDE 10.10.0.1/30&lt;br&gt;default route via 172.16.0.1" vertex="1">
+          <mxGeometry height="85" width="380" x="310" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-10" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#DDEBF7;strokeColor=#000000;" value="&lt;b&gt;CORE-SW1 (Cisco 3560-24PS, Layer 3, ip routing)&lt;/b&gt;&lt;br&gt;SVI10 10.10.10.1/24 | SVI20 10.10.20.1/23&lt;br&gt;SVI30 10.10.30.1/26 | SVI40 10.10.40.1/23&lt;br&gt;SVI99 10.10.99.1/27 (mgmt) | to FW1 10.10.0.2/30&lt;br&gt;ip helper-address 10.10.30.10 on SVI 10, 20, 40" vertex="1">
+          <mxGeometry height="120" width="440" x="280" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-11" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF2CC;strokeColor=#000000;" value="&lt;b&gt;SRV-DHCP-DNS&lt;/b&gt;&lt;br&gt;10.10.30.10/26 VLAN 30" vertex="1">
+          <mxGeometry height="70" width="200" x="40" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-12" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF2CC;strokeColor=#000000;" value="&lt;b&gt;SRV-FILE&lt;/b&gt;&lt;br&gt;10.10.30.11/26 VLAN 30" vertex="1">
+          <mxGeometry height="70" width="200" x="760" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-13" edge="1" parent="1" source="logical-6" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-14" edge="1" parent="1" source="logical-7" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-9" value="172.16.0.0/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-15" edge="1" parent="1" source="logical-9" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-10" value="10.10.0.0/30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-16" edge="1" parent="1" source="logical-10" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-17" edge="1" parent="1" source="logical-10" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-18" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;ADM-AS1&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT&lt;br&gt;SVI99 10.10.99.11/27" vertex="1">
+          <mxGeometry height="80" width="210" x="30" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-19" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="VLAN 10: PC-ADM-1 (staff)&lt;br&gt;VLAN 40: AP-ADM-1, AP-ADM-2" vertex="1">
+          <mxGeometry height="70" width="210" x="30" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-20" edge="1" parent="1" source="logical-10" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-18" value="CORE Fa0/2 - Gi0/1&lt;br&gt;trunk 802.1Q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-21" edge="1" parent="1" source="logical-18" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-22" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;LIB-AS1&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT&lt;br&gt;SVI99 10.10.99.12/27" vertex="1">
+          <mxGeometry height="80" width="210" x="265" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-23" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="VLAN 20: PC-LIB-1&lt;br&gt;VLAN 40: AP-LIB-1, AP-LIB-2" vertex="1">
+          <mxGeometry height="70" width="210" x="265" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-24" edge="1" parent="1" source="logical-10" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-22" value="CORE Fa0/3 - Gi0/1&lt;br&gt;trunk 802.1Q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-25" edge="1" parent="1" source="logical-22" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-23" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-26" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;TCH-AS1&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT&lt;br&gt;SVI99 10.10.99.13/27" vertex="1">
+          <mxGeometry height="80" width="210" x="500" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-27" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="VLAN 20: PC-LABA-1 (Labs A,B)&lt;br&gt;VLAN 40: AP-TCH-1, AP-TCH-2" vertex="1">
+          <mxGeometry height="70" width="210" x="500" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-28" edge="1" parent="1" source="logical-10" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-26" value="CORE Fa0/4 - Gi0/1&lt;br&gt;trunk 802.1Q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-29" edge="1" parent="1" source="logical-26" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-30" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;TCH-AS2&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT&lt;br&gt;SVI99 10.10.99.14/27" vertex="1">
+          <mxGeometry height="80" width="210" x="735" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-31" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="VLAN 20: PC-LABC-1 (Lab C)&lt;br&gt;VLAN 40: AP-TCH-3, AP-TCH-4" vertex="1">
+          <mxGeometry height="70" width="210" x="735" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-32" edge="1" parent="1" source="logical-10" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-30" value="CORE Fa0/5 - Gi0/1&lt;br&gt;trunk 802.1Q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-33" edge="1" parent="1" source="logical-30" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="logical-31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-34" parent="1" style="html=1;whiteSpace=wrap;text;align=left;verticalAlign=top;" value="&lt;b&gt;VLAN / IPAM plan&lt;/b&gt;&lt;br&gt;&lt;table border=1 cellpadding=3 style=&#39;border-collapse:collapse;font-size:11px&#39;&gt;&lt;tr&gt;&lt;th&gt;VLAN&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Subnet&lt;/th&gt;&lt;th&gt;Gateway&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;10&lt;/td&gt;&lt;td&gt;ADMIN&lt;/td&gt;&lt;td&gt;10.10.10.0/24&lt;/td&gt;&lt;td&gt;10.10.10.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;20&lt;/td&gt;&lt;td&gt;STUDENTS&lt;/td&gt;&lt;td&gt;10.10.20.0/23&lt;/td&gt;&lt;td&gt;10.10.20.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;30&lt;/td&gt;&lt;td&gt;SERVERS&lt;/td&gt;&lt;td&gt;10.10.30.0/26&lt;/td&gt;&lt;td&gt;10.10.30.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;40&lt;/td&gt;&lt;td&gt;WIFI&lt;/td&gt;&lt;td&gt;10.10.40.0/23&lt;/td&gt;&lt;td&gt;10.10.40.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;99&lt;/td&gt;&lt;td&gt;MGMT&lt;/td&gt;&lt;td&gt;10.10.99.0/27&lt;/td&gt;&lt;td&gt;10.10.99.1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="200" width="600" x="-20" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-35" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#000000;align=left;spacingLeft=6;fontSize=11;" value="&lt;b&gt;Title:&lt;/b&gt; Logical Topology&lt;br&gt;&lt;b&gt;Author:&lt;/b&gt; [your name] / Group [no.]&lt;br&gt;&lt;b&gt;Revision:&lt;/b&gt; v0.1&lt;br&gt;&lt;b&gt;Date of last update:&lt;/b&gt; 2026-11-26" vertex="1">
+          <mxGeometry height="100" width="340" x="640" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="logical-36" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F7F7F7;strokeColor=#999999;align=left;spacingLeft=6;fontSize=10;" value="&lt;b&gt;LEGEND&lt;/b&gt;&lt;br&gt;Black line = Cat6A copper &amp;nbsp;|&amp;nbsp; Orange line = trunk / OM4 fibre &amp;nbsp;|&amp;nbsp; Red dashed box = zone / building boundary&lt;br&gt;Orange box = router &amp;nbsp;|&amp;nbsp; Red box = firewall &amp;nbsp;|&amp;nbsp; Blue box = Layer 3 core &amp;nbsp;|&amp;nbsp; Green = access switch &amp;nbsp;|&amp;nbsp; Yellow = server &amp;nbsp;|&amp;nbsp; Grey = endpoints" vertex="1">
+          <mxGeometry height="70" width="960" x="20" y="1200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="A2 Physical" id="physical">
+    <mxGraphModel dx="3500" dy="1474" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="physical-3" parent="1" style="html=1;whiteSpace=wrap;text;fontSize=18;align=center;" value="&lt;b&gt;Physical Topology - Mlima College&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="400" x="300" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-4" parent="1" style="html=1;whiteSpace=wrap;ellipse;fillColor=#EEEEEE;fontSize=10;" value="ISP (WAN) circuit ISP-MLM-0001&lt;br&gt;100 Mbps fibre" vertex="1">
+          <mxGeometry height="50" width="240" x="380" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-5" parent="1" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;dashPattern=1 3;fillColor=#FFFBEF;strokeColor=#7F6000;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;ADMINISTRATION BLOCK (2 floors)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="430" width="960" x="20" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-6" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F2F2F2;strokeColor=#404040;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;MDF - Server Room (4.0 x 3.5 m), 42U rack&lt;/b&gt;" vertex="1">
+          <mxGeometry height="380" width="560" x="40" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-7" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FDE9D9;strokeColor=#000000;" value="&lt;b&gt;EDGE-RTR1&lt;/b&gt;&lt;br&gt;Cisco 2901 | Gi0/0, Gi0/1" vertex="1">
+          <mxGeometry height="60" width="240" x="70" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-8" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F8CBAD;strokeColor=#000000;" value="&lt;b&gt;FW1&lt;/b&gt;&lt;br&gt;Cisco ASA 5505 | Eth0/? Eth0/?" vertex="1">
+          <mxGeometry height="60" width="240" x="70" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-9" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#DDEBF7;strokeColor=#000000;" value="&lt;b&gt;CORE-SW1&lt;/b&gt;&lt;br&gt;Cisco 3560-24PS (L3)&lt;br&gt;Fa0/1-Fa0/24, Gig0/1-0/2" vertex="1">
+          <mxGeometry height="90" width="240" x="70" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-10" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF2CC;strokeColor=#000000;" value="&lt;b&gt;SRV-DHCP-DNS&lt;/b&gt;&lt;br&gt;Server-PT Fa0" vertex="1">
+          <mxGeometry height="60" width="190" x="390" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-11" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#FFF2CC;strokeColor=#000000;" value="&lt;b&gt;SRV-FILE&lt;/b&gt;&lt;br&gt;Server-PT Fa0" vertex="1">
+          <mxGeometry height="60" width="190" x="390" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-12" parent="1" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#F2F2F2;strokeColor=#404040;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;Admin Block IDF&lt;/b&gt;" vertex="1">
+          <mxGeometry height="380" width="320" x="640" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-13" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;ADM-AS1&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT | Gig0/1 uplink" vertex="1">
+          <mxGeometry height="70" width="240" x="680" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-14" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="AP-ADM-1, AP-ADM-2&lt;br&gt;PC-ADM-1 | ports Fa0/? (TBC)" vertex="1">
+          <mxGeometry height="70" width="240" x="680" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-15" parent="1" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#EFF6FF;strokeColor=#1F4E78;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;LIBRARY (1 floor) - IDF&lt;/b&gt;" vertex="1">
+          <mxGeometry height="260" width="300" x="20" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-16" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;LIB-AS1&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT | Gig0/1 uplink" vertex="1">
+          <mxGeometry height="70" width="240" x="50" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-17" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="AP-LIB-1, AP-LIB-2&lt;br&gt;PC-LIB-1 | ports Fa0/? (TBC)" vertex="1">
+          <mxGeometry height="70" width="240" x="50" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-18" parent="1" style="html=1;whiteSpace=wrap;rounded=0;dashed=1;fillColor=#EFF6FF;strokeColor=#1F4E78;verticalAlign=top;align=left;spacingLeft=8;" value="&lt;b&gt;TEACHING BLOCK (2 floors) - Labs A,B ground; Lab C first&lt;/b&gt;" vertex="1">
+          <mxGeometry height="260" width="630" x="350" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-19" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;TCH-AS1 (Floor 0 IDF)&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT | Gig0/1 uplink" vertex="1">
+          <mxGeometry height="70" width="260" x="380" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-20" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="AP-TCH-1, AP-TCH-2&lt;br&gt;PC-LABA-1 | ports Fa0/? (TBC)" vertex="1">
+          <mxGeometry height="70" width="260" x="380" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-21" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#E2EFDA;strokeColor=#000000;" value="&lt;b&gt;TCH-AS2 (Floor 1 IDF)&lt;/b&gt;&lt;br&gt;Cisco 2960-24TT | Gig0/1 uplink" vertex="1">
+          <mxGeometry height="70" width="260" x="700" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-22" parent="1" style="html=1;whiteSpace=wrap;rounded=1;fontSize=11;fillColor=#F2F2F2;strokeColor=#000000;" value="AP-TCH-3, AP-TCH-4&lt;br&gt;PC-LABC-1 | ports Fa0/? (TBC)" vertex="1">
+          <mxGeometry height="70" width="260" x="700" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-23" edge="1" parent="1" source="physical-4" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-7" value="L1 ISP - EDGE Gi0/0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-24" edge="1" parent="1" source="physical-7" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-8" value="L2 Gi0/1 - FW1 Eth0/?">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-25" edge="1" parent="1" source="physical-8" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-9" value="L3 FW1 Eth0/? - Fa0/?">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-26" edge="1" parent="1" source="physical-9" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-10" value="L4 Fa0/?">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-27" edge="1" parent="1" source="physical-9" style="html=1;endArrow=none;strokeWidth=2;strokeColor=#000000;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-11" value="L5 Fa0/?">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-28" edge="1" parent="1" source="physical-9" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-13" value="L6 Fa0/2 - Gi0/1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-29" edge="1" parent="1" source="physical-9" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-16" value="L7 Fa0/3 - Gi0/1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-30" edge="1" parent="1" source="physical-9" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-19" value="L8 Fa0/4 - Gi0/1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-31" edge="1" parent="1" source="physical-9" style="html=1;endArrow=none;strokeWidth=3;strokeColor=#E67E22;fontSize=10;fontColor=#C00000;labelBackgroundColor=#FFFFFF;" target="physical-21" value="L9 Fa0/5 - Gi0/1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-32" parent="1" style="html=1;whiteSpace=wrap;text;fontSize=10;fontStyle=2;align=left;" value="Redundant path: none in current build (single uplink per IDF). Recommended: second uplink Gig0/2 to each IDF." vertex="1">
+          <mxGeometry height="30" width="960" x="20" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-33" parent="1" style="html=1;whiteSpace=wrap;text;align=left;verticalAlign=top;" value="&lt;b&gt;Cable schedule&lt;/b&gt;&lt;br&gt;&lt;table border=1 cellpadding=3 style=&#39;border-collapse:collapse;font-size:11px;width:100%&#39;&gt;&lt;tr&gt;&lt;th&gt;Link&lt;/th&gt;&lt;th&gt;From (device - port)&lt;/th&gt;&lt;th&gt;To (device - port)&lt;/th&gt;&lt;th&gt;Cable&lt;/th&gt;&lt;th&gt;Speed&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L1&lt;/td&gt;&lt;td&gt;ISP circuit&lt;/td&gt;&lt;td&gt;EDGE-RTR1 Gi0/0&lt;/td&gt;&lt;td&gt;Fibre (ISP circuit)&lt;/td&gt;&lt;td&gt;100 Mbps&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L2&lt;/td&gt;&lt;td&gt;EDGE-RTR1 Gi0/1&lt;/td&gt;&lt;td&gt;FW1 Eth0/? (TBC)&lt;/td&gt;&lt;td&gt;Cat6A patch&lt;/td&gt;&lt;td&gt;1 Gbps&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L3&lt;/td&gt;&lt;td&gt;FW1 Eth0/? (TBC)&lt;/td&gt;&lt;td&gt;CORE-SW1 Fa0/? (TBC)&lt;/td&gt;&lt;td&gt;Cat6A patch&lt;/td&gt;&lt;td&gt;1 Gbps&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L4 / L5&lt;/td&gt;&lt;td&gt;CORE-SW1 Fa0/? (TBC)&lt;/td&gt;&lt;td&gt;SRV-DHCP-DNS / SRV-FILE Fa0&lt;/td&gt;&lt;td&gt;Cat6A patch&lt;/td&gt;&lt;td&gt;1 Gbps&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L6&lt;/td&gt;&lt;td&gt;CORE-SW1 Fa0/2&lt;/td&gt;&lt;td&gt;ADM-AS1 Gi0/1&lt;/td&gt;&lt;td&gt;OM4 fibre*&lt;/td&gt;&lt;td&gt;10 Gbps design&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L7&lt;/td&gt;&lt;td&gt;CORE-SW1 Fa0/3&lt;/td&gt;&lt;td&gt;LIB-AS1 Gi0/1&lt;/td&gt;&lt;td&gt;OM4 fibre*&lt;/td&gt;&lt;td&gt;10 Gbps design&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L8&lt;/td&gt;&lt;td&gt;CORE-SW1 Fa0/4&lt;/td&gt;&lt;td&gt;TCH-AS1 Gi0/1&lt;/td&gt;&lt;td&gt;OM4 fibre*&lt;/td&gt;&lt;td&gt;10 Gbps design&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;L9&lt;/td&gt;&lt;td&gt;CORE-SW1 Fa0/5&lt;/td&gt;&lt;td&gt;TCH-AS2 Gi0/1&lt;/td&gt;&lt;td&gt;OM4 fibre*&lt;/td&gt;&lt;td&gt;10 Gbps design&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;* Packet Tracer shows these links as FastEthernet copper; the drawing shows the designed OM4 backbone. Replace TBC with real ports." vertex="1">
+          <mxGeometry height="260" width="960" x="20" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-34" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#000000;align=left;spacingLeft=6;fontSize=11;" value="" vertex="1">
+          <mxGeometry height="100" width="340" x="640" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="physical-35" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F7F7F7;strokeColor=#999999;align=left;spacingLeft=6;fontSize=10;" value="&lt;b&gt;LEGEND&lt;/b&gt;&lt;br&gt;Black line = Cat6A copper &amp;nbsp;|&amp;nbsp; Orange line = trunk / OM4 fibre &amp;nbsp;|&amp;nbsp; Red dashed box = zone / building boundary&lt;br&gt;Orange box = router &amp;nbsp;|&amp;nbsp; Red box = firewall &amp;nbsp;|&amp;nbsp; Blue box = Layer 3 core &amp;nbsp;|&amp;nbsp; Green = access switch &amp;nbsp;|&amp;nbsp; Yellow = server &amp;nbsp;|&amp;nbsp; Grey = endpoints" vertex="1">
+          <mxGeometry height="100" width="600" x="20" y="1160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

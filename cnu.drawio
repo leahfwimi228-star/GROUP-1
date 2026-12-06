@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="lhqnsS2V30MoUTuqXqUs">
+    <mxGraphModel dx="1099" dy="526" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="ISP&lt;div&gt;100Mbps&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="270" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-3" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="TEACHING BLOCK&lt;div&gt;LABS A,B,C and APs&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="120" x="120" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-4" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="LIBRARY&lt;div&gt;APs and PCs&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="120" x="400" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-5" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=-0.06;entryY=1.04;entryDx=0;entryDy=0;entryPerimeter=0;" value="OM4 Fibre Backbone&amp;nbsp;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="190" y="395" as="sourcePoint" />
+            <mxPoint x="274" y="293" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-7" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="940" y="810" as="sourcePoint" />
+            <mxPoint x="990" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-9" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.49;exitY=-0.06;exitDx=0;exitDy=0;exitPerimeter=0;" target="IViHpDZpXC3nFdNlpvnG-1" value="MDF">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="329" y="183" as="sourcePoint" />
+            <mxPoint x="355" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-10" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="OM4 Fibre Backbone">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="420" y="380" as="sourcePoint" />
+            <mxPoint x="390" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-11" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="ADMIN BLOCK- MDF&lt;div&gt;(SERVER ROOM)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="290" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="IViHpDZpXC3nFdNlpvnG-12" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" value="Title: mlima college-campus site plan&lt;div&gt;Group no 1&lt;/div&gt;&lt;div&gt;Legend ----OM4 Fibre backbone&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="160" x="40" y="600" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
